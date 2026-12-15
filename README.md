@@ -55,6 +55,23 @@ Forge supports Fedora through DNF and Debian/Ubuntu through APT. The Forge root 
 
 Generated documentation and benchmarks are written to `$FORGE_ROOT/forge-docs`; Forge creates that directory, so an end-user does not need the private repository. Forge-managed Node.js, Flutter, and Android SDK files are stored under the Forge root. After Android SDK installation, source the environment file path printed by the installer to add SDK tools to `PATH`.
 
+### Updating an existing installation
+
+Pull each checkout, then rerun the installer and dotfile deployment. Set `FORGE_HOME` to the parent directory where your existing checkouts live if it is not the default XDG location:
+
+```bash
+FORGE_HOME="${FORGE_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/forge}"
+git -C "$FORGE_HOME/forge-bootstrap" pull --ff-only
+git -C "$FORGE_HOME/forge-dotfiles" pull --ff-only
+"$FORGE_HOME/forge-bootstrap/bin/forge" install core
+"$FORGE_HOME/forge-bootstrap/bin/forge" deploy
+exec zsh
+```
+
+`git pull` updates repository files, including linked dotfiles, but does not install newly listed packages or uninstall software removed from Forge. `forge install core` installs missing core tools (including Neovim); `forge deploy` links new or changed configuration. The shell should be restarted to load the updated prompt and aliases.
+
+The Zsh setup provides a cyberdeck-style Starship prompt and portable aliases for `bat`/`batcat` and `fd`/`fdfind`. The `tree` alias uses `eza --tree --icons`; icons require a Nerd Font selected in the Konsole profile. Forge does not change the terminal emulator or its profile.
+
 ---
 
 ## Modules
