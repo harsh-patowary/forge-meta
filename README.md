@@ -51,7 +51,9 @@ forge init
 
 Forge supports Fedora through DNF and Debian/Ubuntu through APT. The Forge root is detected from the bootstrap checkout's location; set `FORGE_ROOT`, `DOTFILES_DIR`, or `DOCS_DIR` before running a command to override those defaults.
 
-Generated documentation and benchmarks are written to `$FORGE_ROOT/forge-docs`; Forge creates that directory, so an end-user does not need the private repository. Forge-managed Node.js, Flutter, and Android SDK files are also stored under the Forge root. After Android SDK installation, source the environment file path printed by the installer to add SDK tools to `PATH`.
+`forge init` skips the heavyweight Flutter and Android SDK modules. Install them on demand with `forge install flutter android-sdk adb`; the `frameworks` install group still includes them.
+
+Generated documentation and benchmarks are written to `$FORGE_ROOT/forge-docs`; Forge creates that directory, so an end-user does not need the private repository. Forge-managed Node.js, Flutter, and Android SDK files are stored under the Forge root. After Android SDK installation, source the environment file path printed by the installer to add SDK tools to `PATH`.
 
 ---
 
