@@ -36,14 +36,16 @@ Forge is designed around one principle:
 ## Installation
 
 ```bash
-git clone git@github.com:harsh-patowary/forge-bootstrap.git
-git clone git@github.com:harsh-patowary/forge-dotfiles.git
-git clone git@github.com:harsh-patowary/forge-docs.git
+git clone https://github.com/harsh-patowary/forge-bootstrap.git
+git clone https://github.com/harsh-patowary/forge-dotfiles.git
+git clone https://github.com/harsh-patowary/forge-docs.git
 
 cd forge-bootstrap
 
 forge init
 ```
+
+
 
 ---
 
