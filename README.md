@@ -72,6 +72,8 @@ exec zsh
 
 The Zsh setup provides a cyberdeck-style Starship prompt and portable aliases for `bat`/`batcat` and `fd`/`fdfind`. The `tree` alias uses `eza --tree --icons`; icons require a Nerd Font selected in the Konsole profile. Forge does not change the terminal emulator or its profile.
 
+The Forge `PATH` and prompt persist through Zsh startup files. If new Konsole windows still open Bash, run `chsh -s "$(command -v zsh)"`, log out of the desktop session, and log back in. Ensure the Konsole profile uses the system default shell. `forge deploy` and `forge doctor` report when Zsh is not the default login shell.
+
 ---
 
 ## Modules
