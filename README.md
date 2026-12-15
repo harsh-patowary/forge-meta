@@ -28,24 +28,30 @@ Forge is designed around one principle:
 |------------|---------|
 | forge-bootstrap | Installation engine |
 | forge-dotfiles | User configuration |
-| forge-docs | Generated documentation and benchmarks |
+| forge-docs | Private contributor repository; optional generated documentation and benchmarks |
 | forge-playground | Testing and experimentation |
 
 ---
 
 ## Installation
 
+Forge stores its checkouts and generated files together. By default, use the XDG data directory (`~/.local/share/forge`); you can choose another parent directory, as long as both repositories stay side by side. Clone the public repositories and add the bootstrap CLI to your current shell's `PATH`:
+
 ```bash
-git clone https://github.com/harsh-patowary/forge-bootstrap.git
-git clone https://github.com/harsh-patowary/forge-dotfiles.git
-git clone https://github.com/harsh-patowary/forge-docs.git
+FORGE_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/forge"
+mkdir -p "$FORGE_HOME"
+git clone https://github.com/harsh-patowary/forge-bootstrap.git "$FORGE_HOME/forge-bootstrap"
+git clone https://github.com/harsh-patowary/forge-dotfiles.git "$FORGE_HOME/forge-dotfiles"
 
-cd forge-bootstrap
-
+export PATH="$HOME/.local/bin:$FORGE_HOME/forge-bootstrap/bin:$PATH"
 forge init
 ```
 
+`forge-docs` is private and is not needed for end-user setup; do not clone it.
 
+Forge supports Fedora through DNF and Debian/Ubuntu through APT. The Forge root is detected from the bootstrap checkout's location; set `FORGE_ROOT`, `DOTFILES_DIR`, or `DOCS_DIR` before running a command to override those defaults.
+
+Generated documentation and benchmarks are written to `$FORGE_ROOT/forge-docs`; Forge creates that directory, so an end-user does not need the private repository. Forge-managed Node.js, Flutter, and Android SDK files are also stored under the Forge root. After Android SDK installation, source the environment file path printed by the installer to add SDK tools to `PATH`.
 
 ---
 
