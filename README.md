@@ -74,6 +74,8 @@ The Zsh setup provides a cyberdeck-style Starship prompt and portable aliases fo
 
 The Forge `PATH` and prompt persist through Zsh startup files. If new Konsole windows still open Bash, run `chsh -s "$(command -v zsh)"`, log out of the desktop session, and log back in. Ensure the Konsole profile uses the system default shell. `forge deploy` and `forge doctor` report when Zsh is not the default login shell.
 
+The Starship prompt truncates long paths while retaining repository context, and shows an active Python virtual environment name without listing interpreter versions for each language. Activate a project environment with `source .venv/bin/activate`; restart the prompt with `exec zsh` after updating the dotfiles.
+
 ---
 
 ## Modules
